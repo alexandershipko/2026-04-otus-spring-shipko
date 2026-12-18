@@ -19,3 +19,16 @@ spring:
 
   liquibase:
     change-log: classpath:db/changelog/db.changelog-test.yaml
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,logfile
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  file:
+    name: target/actuator-test.log
