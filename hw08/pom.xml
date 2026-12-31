@@ -24,7 +24,7 @@
         <reflections.version>0.10.2</reflections.version>
         <lombok.version>1.18.46</lombok.version>
 
-        <flapdoodle.mongo.version>4.24.0</flapdoodle.mongo.version>
+        <flapdoodle.mongo.version>4.33.0</flapdoodle.mongo.version>
         <mongock.version>5.5.1</mongock.version>
 
         <maven-checkstyle-plugin.version>3.3.1</maven-checkstyle-plugin.version>
