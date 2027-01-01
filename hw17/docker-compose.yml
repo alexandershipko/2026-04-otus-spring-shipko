@@ -1,6 +1,7 @@
 services:
   postgres:
     image: postgres:19-alpine
+    container_name: library-db
     environment:
       POSTGRES_DB: ${DB_NAME:-library}
       POSTGRES_USER: ${DB_USER:-library}
@@ -16,14 +17,13 @@ services:
 
   app:
     build: .
+    container_name: library-service
     ports:
       - "${APP_PORT:-8080}:8080"
     environment:
-      DB_HOST: postgres
-      DB_PORT: 5432
-      DB_NAME: ${DB_NAME:-library}
-      DB_USER: ${DB_USER:-library}
-      DB_PASSWORD: ${DB_PASSWORD:-library}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-library}
+      SPRING_DATASOURCE_USERNAME: ${DB_USER:-library}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-library}
     depends_on:
       postgres:
         condition: service_healthy
