@@ -1,0 +1,33 @@
+spring:
+  messages:
+    fallback-to-system-locale: false
+
+  jpa:
+    open-in-view: false
+    generate-ddl: false
+    hibernate:
+      ddl-auto: none
+
+    show-sql: true
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/library
+    username: library
+    password: library
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+      roles: ADMIN
+
+acl:
+  class-identity-query: select currval(pg_get_serial_sequence('acl_class', 'id'))
+  sid-identity-query: select currval(pg_get_serial_sequence('acl_sid', 'id'))
